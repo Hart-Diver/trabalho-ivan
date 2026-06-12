@@ -1,0 +1,152 @@
+DOCUMENTACAO DO PROJETO - PORTAL DE SENHAS
+
+1. Objetivo
+
+Este projeto e uma ferramenta academica simples para apoiar reset de senha em um
+ambiente interno.
+
+O sistema confere codigo de usuario e email na base da empresa, envia um token
+por email, valida o token no site e, se a verificacao for aprovada, gera uma
+senha temporaria. A senha e enviada ao usuario por email e a troca pode ser
+simulada ou enviada para uma API externa configurada.
+
+2. Problema tratado
+
+Em um incidente de vazamento de senha, a troca manual pode gerar falhas como:
+
+- uso de senhas fracas ou repetidas;
+- exposicao de tokens e senhas dentro do codigo;
+- falta de rastreabilidade do atendimento;
+- ausencia de verificacao minima da identidade;
+- dificuldade de demonstrar o processo para auditoria.
+
+O projeto reorganiza o script original para remover dados sensiveis hardcoded e
+separar responsabilidades.
+
+3. Arquitetura
+
+Arquivos principais:
+
+- atualizador_de_senhas.py: ponto de entrada da aplicacao.
+- password_reset_tool/config.py: leitura de variaveis de ambiente e .env.
+- password_reset_tool/database.py: persistencia SQLite das solicitacoes.
+- password_reset_tool/email_service.py: envio real por SMTP ou email simulado.
+- password_reset_tool/employee_directory.py: leitura da base de usuarios da empresa.
+- password_reset_tool/passwords.py: geracao segura de senha temporaria.
+- password_reset_tool/tokens.py: geracao e hash de token de verificacao.
+- password_reset_tool/umov_client.py: integracao com API externa de usuarios.
+- password_reset_tool/service.py: regra de negocio do fluxo.
+- password_reset_tool/web.py: site de solicitacao e verificacao de identidade.
+- static/style.css: estilo visual do site.
+
+Arquivos de exemplo:
+
+- .env.example: modelo de configuracao sem dados reais.
+- ambientes.example.csv: modelo do arquivo de ambientes sem token real.
+- usuarios_empresa.example.csv: modelo da base de usuarios da empresa.
+- testes_smoke.py: teste automatico simples do fluxo em modo demonstracao.
+- COMO_TESTAR.txt: roteiro objetivo para validar o projeto.
+
+Arquivos gerados durante a execucao:
+
+- data/solicitacoes.db: banco SQLite local.
+- outbox/*.txt: emails simulados quando EMAIL_DRY_RUN=true.
+- reports/*.csv: relatorios exportados pela CLI.
+
+4. Remocao de dados sensiveis
+
+O script original possuia senhas fixas dentro do codigo. Nesta versao, nao existe
+senha real hardcoded. A senha temporaria e criada somente no momento da
+verificacao aprovada, usando o modulo secrets da biblioteca padrao do Python.
+
+Tokens de API, credenciais SMTP, chave da aplicacao, caminhos e parametros de
+execucao ficam no arquivo .env, que esta ignorado no .gitignore. O professor ou
+avaliador recebe apenas .env.example, com placeholders.
+
+O acesso a tela de auditoria pode ser protegido com ADMIN_TOKEN. Em demonstracao,
+o valor pode ficar vazio; em uso real, deve ser preenchido com um valor secreto.
+
+Os arquivos ambientes.csv e usuarios_empresa.csv tambem ficam ignorados. O
+projeto inclui somente os modelos .example.csv.
+
+5. Verificacao de identidade
+
+O fluxo implementado e adequado para demonstracao academica:
+
+1. O cliente abre a solicitacao pelo site.
+2. O sistema confere codigo e email no arquivo de usuarios da empresa.
+3. O sistema cria um pedido e um token aleatorio.
+4. O token nao e salvo em texto puro; apenas seu hash HMAC-SHA256 e armazenado.
+5. O cliente recebe um link de verificacao por email.
+6. No site, o cliente confirma o token e o codigo de usuario.
+7. O sistema limita tentativas e expira o token pelo tempo configurado.
+8. Se os dados conferirem, a senha temporaria e gerada.
+
+Em producao, esta etapa pode ser integrada a MFA, SSO, documento interno,
+perguntas de atendimento ou validacao manual por analista.
+
+6. Geracao e envio da nova senha
+
+A senha temporaria e gerada com:
+
+- letras minusculas;
+- letras maiusculas;
+- numeros;
+- simbolos;
+- tamanho minimo de 12 caracteres.
+
+O tamanho padrao e 16 caracteres e pode ser alterado em PASSWORD_LENGTH.
+
+Por exigencia do enunciado, a senha e enviada por email. Em ambientes reais, a
+pratica mais segura e enviar um link de definicao de senha ou exigir troca no
+primeiro acesso. O texto do email ja orienta o usuario a alterar a senha no
+primeiro acesso.
+
+7. Modos de execucao
+
+EMAIL_DRY_RUN=true:
+o sistema nao envia email real. Ele grava o conteudo em outbox/*.txt.
+
+UMOV_DRY_RUN=true:
+o sistema nao chama a API externa. Ele simula a troca de senha e registra o
+resultado.
+
+Para uma demonstracao de TCC, recomenda-se deixar os dois modos como true.
+
+8. Execucao
+
+Requisito: Python 3.10 ou superior instalado.
+
+Passos:
+
+1. Copiar .env.example para .env.
+2. Ajustar APP_SECRET_KEY no .env.
+3. Copiar usuarios_empresa.example.csv para usuarios_empresa.csv se quiser editar a base.
+4. Copiar ambientes.example.csv para ambientes.csv se for testar API real.
+5. Instalar dependencias com: pip install -r requirements.txt
+6. Criar banco com: python atualizador_de_senhas.py init-db
+7. Iniciar site com: python atualizador_de_senhas.py runserver
+8. Abrir: http://127.0.0.1:8080
+
+9. Relatorio
+
+Para exportar um relatorio das solicitacoes:
+
+python atualizador_de_senhas.py relatorio
+
+O CSV gerado fica na pasta reports/.
+
+10. Observacoes para a banca
+
+O projeto foi feito com foco em boas praticas:
+
+- sem credenciais reais no codigo;
+- configuracao externa via .env;
+- senha gerada de forma segura;
+- token de verificacao salvo apenas como hash;
+- banco local para auditoria;
+- site simples para verificacao de identidade;
+- opcao de token administrativo para tela de status;
+- modo de demonstracao sem SMTP e sem API externa;
+- teste simples de funcionamento sem depender de API real;
+- documentacao em texto para entendimento do processo.

@@ -1,0 +1,71 @@
+EXEMPLO DE USO EM MODO DEMONSTRACAO
+
+Este exemplo nao envia email real e nao altera senha em API externa.
+
+Requisito: Python 3.10 ou superior instalado.
+
+1. Criar o arquivo .env
+
+Copie .env.example para .env e mantenha:
+
+EMAIL_DRY_RUN=true
+UMOV_DRY_RUN=true
+
+Troque APP_SECRET_KEY por uma frase grande e aleatoria.
+
+2. Inicializar o banco
+
+python atualizador_de_senhas.py init-db
+
+3. Iniciar o site
+
+python atualizador_de_senhas.py runserver
+
+4. Abrir o navegador
+
+http://127.0.0.1:8080
+
+5. Criar solicitacao
+
+Preencha o formulario com dados ficticios, por exemplo:
+
+Codigo do usuario: USR001
+Email: maria.exemplo@example.edu
+Sistema ou ambiente: homologacao
+Observacao: teste
+
+6. Consultar email simulado
+
+Abra o arquivo criado em outbox/. Ele contem o pedido, o codigo de usuario e o
+link de verificacao.
+
+7. Verificar identidade
+
+Acesse o link do email simulado e informe:
+
+- token ja preenchido pelo link;
+- codigo do usuario: USR001.
+
+8. Conclusao
+
+Se os dados conferirem, o sistema gera uma senha temporaria. Como o projeto esta
+em modo demonstracao, a troca na API e simulada e o email com a senha e gravado
+em outbox/.
+
+9. Relatorio
+
+Execute:
+
+python atualizador_de_senhas.py relatorio
+
+O arquivo CSV sera gerado em reports/.
+
+10. Teste automatico simples
+
+Execute:
+
+python testes_smoke.py
+
+Esse teste cria uma solicitacao ficticia, valida uma tentativa incorreta,
+conclui a verificacao correta, gera dois emails simulados e exporta um
+relatorio CSV em tmp_smoke_test/.

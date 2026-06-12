@@ -1,0 +1,14 @@
+# Processo: arquivos locais e sensiveis que nao devem ser versionados.
+.env
+ambientes.csv
+usuarios_empresa.csv
+data/
+outbox/
+reports/
+tmp_smoke_test/
+
+# Processo: arquivos temporarios criados pelo Python.
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,77 @@
+COMO TESTAR O PROJETO
+
+Requisito:
+
+- Python 3.10 ou superior instalado e disponivel no terminal.
+- No Windows, se aparecer "python nao e reconhecido", instale o Python e marque
+  a opcao "Add python.exe to PATH". Depois feche e abra o terminal de novo.
+
+0. Rodar pelo Play do VS Code
+
+Abra o arquivo atualizador_de_senhas.py e clique em Play.
+
+Resultado esperado:
+
+- o terminal mostra "Site iniciado em http://127.0.0.1:8080";
+- o navegador abre nessa pagina;
+- enquanto esse terminal estiver rodando, os links de verificacao funcionam.
+
+1. Teste automatico minimo
+
+Execute:
+
+python testes_smoke.py
+
+Resultado esperado:
+
+OK - smoke test concluido com sucesso.
+
+O teste cria dados ficticios em tmp_smoke_test/ e valida:
+
+- abertura de solicitacao;
+- envio de email simulado de verificacao;
+- tentativa incorreta de identidade;
+- tentativa correta de identidade;
+- geracao de senha temporaria;
+- envio de email simulado com a nova senha;
+- exportacao de relatorio CSV.
+
+2. Teste manual do site
+
+Execute:
+
+python atualizador_de_senhas.py init-db
+python atualizador_de_senhas.py runserver
+
+Acesse:
+
+http://127.0.0.1:8080
+
+Crie uma solicitacao com dados ficticios. Depois abra o arquivo gerado em outbox/
+para pegar o link de verificacao.
+
+Dados que funcionam no exemplo:
+
+- codigo do usuario: USR001
+- email: maria.exemplo@example.edu
+- sistema ou ambiente: homologacao
+
+3. Verificacao
+
+Acesse o link recebido no email simulado e confirme o codigo de usuario.
+
+Resultado esperado:
+
+- status COMPLETED;
+- segundo email simulado criado em outbox/;
+- tela /admin exibindo a solicitacao concluida.
+
+4. Relatorio
+
+Execute:
+
+python atualizador_de_senhas.py relatorio
+
+Resultado esperado:
+
+- arquivo CSV criado em reports/.

@@ -1,0 +1,4 @@
+codigo_usuario,nome,email,login,ativo
+USR001,Maria Exemplo,maria.exemplo@example.edu,maria.exemplo,sim
+USR002,Joao Teste,joao.teste@example.edu,joao.teste,sim
+USR003,Ana Bloqueada,ana.bloqueada@example.edu,ana.bloqueada,nao

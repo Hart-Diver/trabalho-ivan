@@ -1,0 +1,289 @@
+:root {
+  /* Processo: define cores e medidas principais do visual. */
+  color-scheme: light;
+  --bg: #f7f8f8;
+  --surface: #ffffff;
+  --ink: #17201d;
+  --muted: #66736f;
+  --line: #d9e2df;
+  --accent: #2f6f67;
+  --accent-strong: #245852;
+  --warning: #9f5b00;
+  --warning-bg: #fff3d8;
+}
+
+* {
+  /* Processo: evita calculos inesperados de largura nos elementos. */
+  box-sizing: border-box;
+}
+
+body {
+  /* Processo: cria a base visual da pagina. */
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  /* Processo: estiliza o menu superior de navegacao. */
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 16px clamp(18px, 5vw, 56px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a {
+  border-radius: 6px;
+  color: var(--muted);
+  padding: 8px 10px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #eef5f3;
+  color: var(--ink);
+}
+
+.shell {
+  /* Processo: limita a largura do conteudo principal. */
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 30px clamp(18px, 5vw, 56px) 56px;
+}
+
+.page-title {
+  /* Processo: organiza o titulo e o modo de execucao. */
+  align-items: end;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 7px;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  /* Processo: divide formulario e resumo em colunas. */
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+}
+
+.panel {
+  /* Processo: cria blocos visuais para formularios e tabelas. */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(23, 32, 29, 0.05);
+  padding: 22px;
+}
+
+.form {
+  /* Processo: organiza campos dos formularios. */
+  display: grid;
+  gap: 16px;
+}
+
+.narrow {
+  max-width: 680px;
+}
+
+.split {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  color: var(--muted);
+  display: grid;
+  font-size: 14px;
+  gap: 7px;
+}
+
+input,
+textarea {
+  /* Processo: padroniza campos de texto do site. */
+  background: #fbfdfc;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  min-height: 44px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  outline: none;
+}
+
+button,
+.button {
+  /* Processo: padroniza acoes clicaveis. */
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 16px;
+  text-decoration: none;
+}
+
+button:hover,
+.button:hover {
+  background: var(--accent-strong);
+}
+
+.secondary {
+  background: #263a35;
+}
+
+table {
+  /* Processo: organiza listas de solicitacoes. */
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.status,
+.mode {
+  /* Processo: destaca status e modo de execucao. */
+  background: #e7f4f2;
+  border: 1px solid #b8ded8;
+  border-radius: 999px;
+  color: var(--accent-strong);
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 10px 0 0;
+  max-width: 620px;
+}
+
+.alert {
+  /* Processo: mostra avisos de validacao ou erro. */
+  background: var(--warning-bg);
+  border: 1px solid #f1cb82;
+  border-radius: 8px;
+  color: var(--warning);
+  margin-bottom: 18px;
+  padding: 13px 14px;
+}
+
+.result {
+  max-width: 760px;
+}
+
+.result h1 {
+  margin-bottom: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (max-width: 840px) {
+  /* Processo: adapta a interface para telas menores. */
+  .topbar,
+  .page-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

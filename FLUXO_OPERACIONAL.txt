@@ -1,0 +1,88 @@
+FLUXO OPERACIONAL DO PROCESSO DE TROCA DE SENHA
+
+1. Abertura
+
+O cliente acessa o site interno e informa:
+
+- codigo de usuario;
+- email corporativo;
+- sistema ou ambiente;
+- observacao opcional.
+
+O sistema confere o codigo e o email na base de usuarios da empresa. Se bater,
+registra a solicitacao no banco SQLite.
+
+2. Protocolo e token
+
+O sistema gera:
+
+- protocolo publico, usado para acompanhamento;
+- token secreto, usado somente no link de verificacao.
+
+O token secreto nao e gravado em texto puro. O banco guarda somente o hash.
+
+3. Email de verificacao
+
+O sistema envia um email para o solicitante com:
+
+- protocolo;
+- codigo de usuario;
+- ambiente;
+- login cadastrado;
+- link de verificacao.
+
+Se EMAIL_DRY_RUN=true, o email e salvo em outbox/*.txt.
+
+4. Verificacao no site
+
+O solicitante acessa /verificar e informa:
+
+- token de verificacao;
+- codigo de usuario.
+
+O sistema compara as informacoes com o registro interno.
+
+5. Regras de seguranca
+
+- O token tem prazo de expiracao.
+- A quantidade de tentativas e limitada.
+- A senha nova so e criada depois da verificacao aprovada.
+- A senha nova nao e persistida no banco.
+- O relatorio nao exporta senha.
+
+6. Troca de senha
+
+Se UMOV_DRY_RUN=true, a troca e apenas simulada.
+
+Se UMOV_DRY_RUN=false, o sistema:
+
+1. Le o token do ambiente no arquivo ambientes.csv.
+2. Busca o agente pelo login na API externa.
+3. Envia a senha temporaria para a API.
+4. Registra o resultado da operacao.
+
+7. Envio da senha temporaria
+
+Depois da troca concluida, o sistema envia outro email ao usuario com a senha
+temporaria. O email orienta que a senha seja alterada no primeiro acesso.
+
+8. Auditoria
+
+O site possui uma tela de status em /admin. Ela mostra:
+
+- protocolo;
+- data de abertura;
+- codigo de usuario;
+- email;
+- ambiente;
+- login;
+- status;
+- tentativas de verificacao.
+
+Se ADMIN_TOKEN estiver configurado no .env, a tela deve ser acessada com:
+
+/admin?token=VALOR_DO_ADMIN_TOKEN
+
+Tambem e possivel exportar CSV pela CLI:
+
+python atualizador_de_senhas.py relatorio

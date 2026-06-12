@@ -1,0 +1,2 @@
+# Processo: dependencia usada apenas quando a integracao real com API externa for ativada.
+requests>=2.32.0
